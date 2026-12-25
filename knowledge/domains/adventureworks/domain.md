@@ -1,5 +1,5 @@
 ---
-description: AdventureWorks Sales overview: what it covers, date range, keywords, control totals. Read first for any AdventureWorks question.
+description: "AdventureWorks Sales overview: what it covers, date range, keywords, control totals. Read first for any AdventureWorks question."
 ---
 # AdventureWorks Sales
 

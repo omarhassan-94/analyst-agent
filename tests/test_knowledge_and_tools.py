@@ -74,3 +74,16 @@ def test_providers_are_configurable_from_env(monkeypatch):
     assert models.writer_chat().base_url == "http://localhost:8000/v1"
     monkeypatch.setenv("FALLBACK_WRITER_MODEL", "big")
     assert models.fallback_writer_chat().base_url == "https://llm.example.com/v1"
+
+
+def test_every_knowledge_file_has_valid_front_matter():
+    """Front matter must be real YAML (editors and GitHub choke on an unquoted ': ' in a value) and carry a description."""
+    import pathlib
+    yaml = __import__("pytest").importorskip("yaml")
+    from analyst_agent.app.knowledge import KNOW, split_front_matter
+    for p in KNOW.rglob("*.md"):
+        text = p.read_text()
+        if text.startswith("---\n"):
+            yaml.safe_load(text.split("\n---", 1)[0][4:])
+            meta, _ = split_front_matter(text)
+            assert meta.get("description") or p.name in ("glossary.md", "analyst_system.md") or "references" in p.parts, p

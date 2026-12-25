@@ -1,5 +1,5 @@
 ---
-description: Contoso Sales overview: what it covers, date range, keywords, limits (no customers or orders), control totals. Read first for any Contoso question.
+description: "Contoso Sales overview: what it covers, date range, keywords, limits (no customers or orders), control totals. Read first for any Contoso question."
 ---
 # Contoso Sales
 

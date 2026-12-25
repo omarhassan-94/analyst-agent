@@ -1,5 +1,5 @@
 ---
-description: Contoso data traps: no customers or orders, sales not net of returns, mixed-level Geography, snowflake joins, lower-case channelKey, 2011-2013 coverage.
+description: "Contoso data traps: no customers or orders, sales not net of returns, mixed-level Geography, snowflake joins, lower-case channelKey, 2011-2013 coverage."
 ---
 # Contoso data quirks
 

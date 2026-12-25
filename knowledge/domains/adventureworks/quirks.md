@@ -1,5 +1,5 @@
 ---
-description: AdventureWorks data traps that silently change results: placeholder members, duplicate keys, partial months, constant shipping, empty columns.
+description: "AdventureWorks data traps that silently change results: placeholder members, duplicate keys, partial months, constant shipping, empty columns."
 ---
 # AdventureWorks data quirks
 

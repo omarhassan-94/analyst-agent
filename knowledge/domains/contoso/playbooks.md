@@ -1,5 +1,5 @@
 ---
-description: Contoso recipes by question type: what to request, what to compute in Python, which checks to run, and what to decline.
+description: "Contoso recipes by question type: what to request, what to compute in Python, which checks to run, and what to decline."
 ---
 # Contoso playbooks
 

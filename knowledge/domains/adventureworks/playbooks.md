@@ -1,5 +1,5 @@
 ---
-description: AdventureWorks recipes by question type: which queries to request, which to compute in Python, which checks to run.
+description: "AdventureWorks recipes by question type: which queries to request, which to compute in Python, which checks to run."
 ---
 # AdventureWorks playbooks
 

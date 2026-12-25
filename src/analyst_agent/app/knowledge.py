@@ -44,7 +44,13 @@ def split_front_matter(text):
     for line in m.group(1).splitlines():
         if ":" in line:
             k, v = line.split(":", 1)
-            meta[k.strip()] = v.strip()
+            v = v.strip()
+            if len(v) > 1 and v[0] == v[-1] and v[0] in "\"'":   # quoted YAML scalar
+                try:
+                    v = json.loads(v) if v[0] == '"' else v[1:-1]
+                except ValueError:
+                    v = v[1:-1]
+            meta[k.strip()] = v
     return meta, m.group(2)
 
 

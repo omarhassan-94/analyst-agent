@@ -1,5 +1,5 @@
 ---
-description: How to turn a business question into a verified answer: definitions, plan, checks, answer format. Read before planning any non-trivial question.
+description: "How to turn a business question into a verified answer: definitions, plan, checks, answer format. Read before planning any non-trivial question."
 ---
 # Analytical method
 

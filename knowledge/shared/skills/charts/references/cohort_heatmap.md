@@ -1,5 +1,5 @@
 ---
-description: The cohort heatmap template: which table to request from the writer (acquisition cohorts by months since first order) and how to chart it.
+description: "The cohort heatmap template: which table to request from the writer (acquisition cohorts by months since first order) and how to chart it."
 ---
 # Cohort heatmap (customer retention by acquisition cohort)
 

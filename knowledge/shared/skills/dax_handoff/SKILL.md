@@ -1,5 +1,5 @@
 ---
-description: How to brief the DAX writer: the exact handoff format, how to phrase filters, and what the writer can and cannot do. Read before the first query_data call.
+description: "How to brief the DAX writer: the exact handoff format, how to phrase filters, and what the writer can and cannot do. Read before the first query_data call."
 ---
 # Briefing the DAX writer
 
