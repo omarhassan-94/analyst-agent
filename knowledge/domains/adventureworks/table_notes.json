@@ -1,0 +1,10 @@
+{
+ "Sales": "Fact table. One row per order line (121,253). Holds the amounts and the keys to every dimension. Sales Amount is revenue; Total Product Cost is cost of goods; margin = Sales Amount - Total Product Cost. Dates are integer keys (yyyymmdd), join them to Date[DateKey].",
+ "Sales Order": "One row per order line, same grain as Sales (1:1 through SalesOrderLineKey, filters both ways). Holds the order number and the channel. Orders = distinct count of [Sales Order] (31,455). Channel is Internet or Reseller.",
+ "Customer": "Internet customers (18,484) plus one placeholder row, CustomerKey -1 '[Not Applicable]', used by every reseller order line. Customer names are not unique: group by CustomerKey.",
+ "Reseller": "Resellers (701) plus placeholder ResellerKey -1 used by every internet order line. Business Type: Specialty Bike Shop, Value Added Reseller, Warehouse.",
+ "Product": "Product catalogue with history rows: 397 rows but 295 distinct products/SKUs. Group by Product or SKU, never by ProductKey. Category > Subcategory > Product hierarchy; Model groups colour/size variants.",
+ "Date": "Calendar for 2017-07-01 to 2021-06-30 (1,461 days) but sales exist only to 2020-06-15, so FY2021 is empty. Fiscal year starts 1 July (FY2019 = 2018-07-01..2019-06-30). There is no calendar-year column: use Date[Date] ranges. MonthKey (yyyymm) exists but the schema tool does not list it.",
+ "Sales Territory": "Sales regions: 11 rows, 10 used by sales (Corporate HQ is never used). Group > Country > Region.",
+ "Table": "Helper table holding the category sort order. Related to Product[Category]. Not for analysis."
+}

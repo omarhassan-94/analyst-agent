@@ -1,0 +1,540 @@
+{
+ "tables": {
+  "Customer": {
+   "rows": 18485,
+   "columns": {
+    "CustomerKey": {
+     "type": "Integer",
+     "distinct": 18485,
+     "min": "-1",
+     "max": "29483"
+    },
+    "Customer ID": {
+     "type": "Text",
+     "distinct": 18485,
+     "examples": [
+      "AW00011003",
+      "AW00011002",
+      "AW00011000",
+      "[Not Applicable]",
+      "AW00011001"
+     ]
+    },
+    "Customer": {
+     "type": "Text",
+     "distinct": 18401,
+     "examples": [
+      "Aaron Baker",
+      "Aaron Alexander",
+      "Aaron Allen",
+      "[Not Applicable]",
+      "Aaron Adams"
+     ]
+    },
+    "City": {
+     "type": "Text",
+     "distinct": 270,
+     "examples": [
+      "Baytown",
+      "Basingstoke Hants",
+      "Barstow",
+      "[Not Applicable]",
+      "Ballard"
+     ]
+    },
+    "State-Province": {
+     "type": "Text",
+     "distinct": 54,
+     "examples": [
+      "Bayern",
+      "Arizona",
+      "Alberta",
+      "[Not Applicable]",
+      "Alabama"
+     ]
+    },
+    "Country-Region": {
+     "type": "Text",
+     "distinct": 7,
+     "values": [
+      "Australia",
+      "Canada",
+      "France",
+      "Germany",
+      "United Kingdom",
+      "United States",
+      "[Not Applicable]"
+     ]
+    },
+    "Postal Code": {
+     "type": "Text",
+     "distinct": 324,
+     "examples": [
+      "04838",
+      "04139",
+      "02184",
+      "[Not Applicable]",
+      "01071"
+     ]
+    }
+   }
+  },
+  "Date": {
+   "rows": 1461,
+   "columns": {
+    "DateKey": {
+     "type": "Integer",
+     "distinct": 1461,
+     "min": "20170701",
+     "max": "20210630"
+    },
+    "Date": {
+     "type": "DateTime",
+     "distinct": 1461,
+     "min": "7/1/2017 12:00:00 AM",
+     "max": "6/30/2021 12:00:00 AM"
+    },
+    "Fiscal Year": {
+     "type": "Text",
+     "distinct": 4,
+     "values": [
+      "FY2018",
+      "FY2019",
+      "FY2020",
+      "FY2021"
+     ]
+    },
+    "Fiscal Quarter": {
+     "type": "Text",
+     "distinct": 16,
+     "values": [
+      "FY2018 Q1",
+      "FY2018 Q2",
+      "FY2018 Q3",
+      "FY2018 Q4",
+      "FY2019 Q1",
+      "FY2019 Q2",
+      "FY2019 Q3",
+      "FY2019 Q4",
+      "FY2020 Q1",
+      "FY2020 Q2",
+      "FY2020 Q3",
+      "FY2020 Q4",
+      "FY2021 Q1",
+      "FY2021 Q2",
+      "FY2021 Q3",
+      "FY2021 Q4"
+     ]
+    },
+    "Month": {
+     "type": "DateTime",
+     "distinct": 48,
+     "min": "7/1/2017 12:00:00 AM",
+     "max": "6/1/2021 12:00:00 AM"
+    },
+    "Full Date": {
+     "type": "DateTime",
+     "distinct": 1461,
+     "min": "7/1/2017 12:00:00 AM",
+     "max": "6/30/2021 12:00:00 AM"
+    }
+   }
+  },
+  "Product": {
+   "rows": 397,
+   "columns": {
+    "ProductKey": {
+     "type": "Integer",
+     "distinct": 397,
+     "min": "210",
+     "max": "606"
+    },
+    "SKU": {
+     "type": "Text",
+     "distinct": 295,
+     "examples": [
+      "BC-R205",
+      "BB-9108",
+      "BC-M005",
+      "BB-7421",
+      "BB-8107"
+     ]
+    },
+    "Product": {
+     "type": "Text",
+     "distinct": 295,
+     "examples": [
+      "Chain",
+      "Bike Wash - Dissolver",
+      "Cable Lock",
+      "All-Purpose Bike Stand",
+      "AWC Logo Cap"
+     ]
+    },
+    "Standard Cost": {
+     "type": "Double",
+     "distinct": 134,
+     "min": 0.8565,
+     "max": 2171.2942
+    },
+    "Color": {
+     "type": "Text",
+     "distinct": 10,
+     "values": [
+      "Black",
+      "Blue",
+      "Grey",
+      "Multi",
+      "NA",
+      "Red",
+      "Silver",
+      "Silver/Black",
+      "White",
+      "Yellow"
+     ]
+    },
+    "List Price": {
+     "type": "Double",
+     "distinct": 120,
+     "min": 2.29,
+     "max": 3578.27
+    },
+    "Model": {
+     "type": "Text",
+     "distinct": 119,
+     "examples": [
+      "Classic Vest",
+      "Cable Lock",
+      "Chain",
+      "Bike Wash",
+      "All-Purpose Bike Stand"
+     ]
+    },
+    "Subcategory": {
+     "type": "Text",
+     "distinct": 37,
+     "examples": [
+      "Bottom Brackets",
+      "Bottles and Cages",
+      "Bike Racks",
+      "Bike Stands",
+      "Bib-Shorts"
+     ]
+    },
+    "Category": {
+     "type": "Text",
+     "distinct": 4,
+     "values": [
+      "Accessories",
+      "Bikes",
+      "Clothing",
+      "Components"
+     ]
+    },
+    "Sorting": {
+     "type": "Integer",
+     "distinct": 4,
+     "min": "1",
+     "max": "4"
+    }
+   }
+  },
+  "Reseller": {
+   "rows": 702,
+   "columns": {
+    "ResellerKey": {
+     "type": "Integer",
+     "distinct": 702,
+     "min": "-1",
+     "max": "701"
+    },
+    "Reseller ID": {
+     "type": "Text",
+     "distinct": 702,
+     "examples": [
+      "AW00000004",
+      "AW00000003",
+      "AW00000001",
+      "[Not Applicable]",
+      "AW00000002"
+     ]
+    },
+    "Business Type": {
+     "type": "Text",
+     "distinct": 4,
+     "values": [
+      "Specialty Bike Shop",
+      "Value Added Reseller",
+      "Warehouse",
+      "[Not Applicable]"
+     ]
+    },
+    "Reseller": {
+     "type": "Text",
+     "distinct": 700,
+     "examples": [
+      "A Great Bicycle Company",
+      "A Cycle Shop",
+      "A Bike Store",
+      "[Not Applicable]",
+      "A Bicycle Association"
+     ]
+    },
+    "City": {
+     "type": "Text",
+     "distinct": 452,
+     "examples": [
+      "Alhambra",
+      "Alexandria",
+      "Albany",
+      "[Not Applicable]",
+      "Abingdon"
+     ]
+    },
+    "State-Province": {
+     "type": "Text",
+     "distinct": 66,
+     "examples": [
+      "Bayern",
+      "Alberta",
+      "Arizona",
+      "[Not Applicable]",
+      "Alabama"
+     ]
+    },
+    "Country-Region": {
+     "type": "Text",
+     "distinct": 7,
+     "values": [
+      "Australia",
+      "Canada",
+      "France",
+      "Germany",
+      "United Kingdom",
+      "United States",
+      "[Not Applicable]"
+     ]
+    },
+    "Postal Code": {
+     "type": "Text",
+     "distinct": 502,
+     "examples": [
+      "02093",
+      "02062",
+      "01906",
+      "[Not Applicable]",
+      "01071"
+     ]
+    }
+   }
+  },
+  "Sales": {
+   "rows": 121253,
+   "columns": {
+    "SalesOrderLineKey": {
+     "type": "Integer",
+     "distinct": 121253,
+     "min": "43659001",
+     "max": "75123003"
+    },
+    "ResellerKey": {
+     "type": "Integer",
+     "distinct": 636,
+     "min": "-1",
+     "max": "701"
+    },
+    "CustomerKey": {
+     "type": "Integer",
+     "distinct": 18485,
+     "min": "-1",
+     "max": "29483"
+    },
+    "ProductKey": {
+     "type": "Integer",
+     "distinct": 350,
+     "min": "212",
+     "max": "606"
+    },
+    "OrderDateKey": {
+     "type": "Integer",
+     "distinct": 1081,
+     "min": "20170701",
+     "max": "20200615"
+    },
+    "DueDateKey": {
+     "type": "Integer",
+     "distinct": 1081,
+     "min": "20170711",
+     "max": "20200625"
+    },
+    "ShipDateKey": {
+     "type": "Integer",
+     "distinct": 1075,
+     "min": "20170708",
+     "max": "20200615"
+    },
+    "SalesTerritoryKey": {
+     "type": "Integer",
+     "distinct": 10,
+     "min": "1",
+     "max": "10"
+    },
+    "Order Quantity": {
+     "type": "Integer",
+     "distinct": 41,
+     "min": "1",
+     "max": "44"
+    },
+    "Unit Price": {
+     "type": "Double",
+     "distinct": 275,
+     "min": 1.3282,
+     "max": 3578.27
+    },
+    "Extended Amount": {
+     "type": "Double",
+     "distinct": 1444,
+     "min": 1.374,
+     "max": 30992.91
+    },
+    "Unit Price Discount Pct": {
+     "type": "Integer",
+     "distinct": 1,
+     "min": "0",
+     "max": "0"
+    },
+    "Product Standard Cost": {
+     "type": "Double",
+     "distinct": 125,
+     "min": 0.8565,
+     "max": 2171.2942
+    },
+    "Total Product Cost": {
+     "type": "Double",
+     "distinct": 1453,
+     "min": 0.8565,
+     "max": 38530.3854
+    },
+    "Sales Amount": {
+     "type": "Double",
+     "distinct": 1464,
+     "min": 1.374,
+     "max": 27893.619
+    }
+   }
+  },
+  "Sales Order": {
+   "rows": 121253,
+   "columns": {
+    "Channel": {
+     "type": "Text",
+     "distinct": 2,
+     "values": [
+      "Internet",
+      "Reseller"
+     ]
+    },
+    "SalesOrderLineKey": {
+     "type": "Integer",
+     "distinct": 121253,
+     "min": "43659001",
+     "max": "75123003"
+    },
+    "Sales Order": {
+     "type": "Text",
+     "distinct": 31455,
+     "examples": [
+      "SO43663",
+      "SO43662",
+      "SO43660",
+      "SO43659",
+      "SO43661"
+     ]
+    },
+    "Sales Order Line": {
+     "type": "Text",
+     "distinct": 121253,
+     "examples": [
+      "SO43659 - 2",
+      "SO43659 - 11",
+      "SO43659 - 12",
+      "SO43659 - 1",
+      "SO43659 - 10"
+     ]
+    }
+   }
+  },
+  "Sales Territory": {
+   "rows": 11,
+   "columns": {
+    "SalesTerritoryKey": {
+     "type": "Integer",
+     "distinct": 11,
+     "min": "1",
+     "max": "11"
+    },
+    "Region": {
+     "type": "Text",
+     "distinct": 11,
+     "values": [
+      "Australia",
+      "Canada",
+      "Central",
+      "Corporate HQ",
+      "France",
+      "Germany",
+      "Northeast",
+      "Northwest",
+      "Southeast",
+      "Southwest",
+      "United Kingdom"
+     ]
+    },
+    "Country": {
+     "type": "Text",
+     "distinct": 7,
+     "values": [
+      "Australia",
+      "Canada",
+      "Corporate HQ",
+      "France",
+      "Germany",
+      "United Kingdom",
+      "United States"
+     ]
+    },
+    "Group": {
+     "type": "Text",
+     "distinct": 4,
+     "values": [
+      "Corporate HQ",
+      "Europe",
+      "North America",
+      "Pacific"
+     ]
+    }
+   }
+  },
+  "Table": {
+   "rows": 4,
+   "columns": {
+    "Category": {
+     "type": "Text",
+     "distinct": 4,
+     "values": [
+      "Accessories",
+      "Bikes",
+      "Clothing",
+      "Components"
+     ]
+    },
+    "Sorting": {
+     "type": "Integer",
+     "distinct": 4,
+     "min": "1",
+     "max": "4"
+    }
+   }
+  }
+ }
+}

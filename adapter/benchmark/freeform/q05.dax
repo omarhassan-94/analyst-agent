@@ -1,0 +1,11 @@
+DEFINE
+    MEASURE Sales[Orders per Customer] = DIVIDE(DISTINCTCOUNT('Sales Order'[Sales Order]), DISTINCTCOUNT(Sales[CustomerKey]))
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Sales Territory'[Country],
+    FILTER(VALUES(Sales[CustomerKey]), Sales[CustomerKey] <> -1),
+    "Orders", DISTINCTCOUNT('Sales Order'[Sales Order]),
+    "Customers", DISTINCTCOUNT(Sales[CustomerKey]),
+    "Orders per Customer", [Orders per Customer]
+)
+ORDER BY [Orders per Customer] DESC

@@ -1,0 +1,15 @@
+DEFINE
+    MEASURE Sales[Gross Margin] = SUM(Sales[Sales Amount]) - SUM(Sales[Total Product Cost])
+    MEASURE Sales[Gross Margin %] = DIVIDE([Gross Margin], SUM(Sales[Sales Amount]))
+EVALUATE
+TOPN(
+    5,
+    SUMMARIZECOLUMNS(
+        Product[Category],
+        Product[Subcategory],
+        "Gross Margin", [Gross Margin],
+        "Gross Margin %", [Gross Margin %]
+    ),
+    [Gross Margin], DESC
+)
+ORDER BY [Gross Margin] DESC

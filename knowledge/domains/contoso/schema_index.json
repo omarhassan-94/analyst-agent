@@ -1,0 +1,362 @@
+[
+{
+"kind": "relationship",
+"name": "'Sales'[PromotionKey] -> 'Promotion'[PromotionKey]",
+"text": "'Sales'[PromotionKey] -> 'Promotion'[PromotionKey] filters both ways 'Promotion' and 'Sales' filter each other"
+},
+{
+"kind": "relationship",
+"name": "'Sales'[channelKey] -> 'Channel'[Channel]",
+"text": "'Sales'[channelKey] -> 'Channel'[Channel] filters both ways 'Channel' and 'Sales' filter each other"
+},
+{
+"kind": "relationship",
+"name": "'Sales'[ProductKey] -> 'Product'[ProductKey]",
+"text": "'Sales'[ProductKey] -> 'Product'[ProductKey] filters both ways 'Product' and 'Sales' filter each other"
+},
+{
+"kind": "relationship",
+"name": "'Sales'[StoreKey] -> 'Stores'[StoreKey]",
+"text": "'Sales'[StoreKey] -> 'Stores'[StoreKey] filters both ways 'Stores' and 'Sales' filter each other"
+},
+{
+"kind": "relationship",
+"name": "'Sales'[DateKey] -> 'Calendar'[DateKey]",
+"text": "'Sales'[DateKey] -> 'Calendar'[DateKey] one-way filter 'Calendar' filters 'Sales'"
+},
+{
+"kind": "relationship",
+"name": "'Stores'[GeographyKey] -> 'Geography'[GeographyKey]",
+"text": "'Stores'[GeographyKey] -> 'Geography'[GeographyKey] filters both ways 'Geography' and 'Stores' filter each other"
+},
+{
+"kind": "relationship",
+"name": "'ProductSubcategory'[ProductCategoryKey] -> 'ProductCategory'[ProductCategoryKey]",
+"text": "'ProductSubcategory'[ProductCategoryKey] -> 'ProductCategory'[ProductCategoryKey] filters both ways 'ProductCategory' and 'ProductSubcategory' filter each other"
+},
+{
+"kind": "relationship",
+"name": "'Product'[ProductSubcategoryKey] -> 'ProductSubcategory'[ProductSubcategoryKey]",
+"text": "'Product'[ProductSubcategoryKey] -> 'ProductSubcategory'[ProductSubcategoryKey] filters both ways 'ProductSubcategory' and 'Product' filter each other"
+},
+{
+"kind": "table",
+"name": "Calendar",
+"text": "Calendar Daily calendar 2005-01-01 to 2018-12-31 (5,113 days) with calendar Year, QuarterOfYear, MonthOfYear, MonthName. Sales exist only for 2011-2013. Calendar year, not fiscal year."
+},
+{
+"kind": "column",
+"name": "Calendar[DateKey]",
+"text": "Calendar DateKey DateTime; 5,113 distinct; range 1/1/2005 12:00:00 AM to 12/31/2018 12:00:00 AM"
+},
+{
+"kind": "column",
+"name": "Calendar[MonthName]",
+"text": "Calendar MonthName Text; 12 distinct; values: April, August, December, February, January, July, June, March, May, November, October, September"
+},
+{
+"kind": "column",
+"name": "Calendar[DayOfWeekName]",
+"text": "Calendar DayOfWeekName Text; 7 distinct; values: Friday, Monday, Saturday, Sunday, Thursday, Tuesday, Wednesday"
+},
+{
+"kind": "column",
+"name": "Calendar[Year]",
+"text": "Calendar Year Integer; 14 distinct; range 2005 to 2018"
+},
+{
+"kind": "column",
+"name": "Calendar[QuarterOfYear]",
+"text": "Calendar QuarterOfYear Integer; 4 distinct; range 1 to 4"
+},
+{
+"kind": "column",
+"name": "Calendar[MonthOfYear]",
+"text": "Calendar MonthOfYear Integer; 12 distinct; range 1 to 12"
+},
+{
+"kind": "column",
+"name": "Calendar[DayOfMonth]",
+"text": "Calendar DayOfMonth Integer; 31 distinct; range 1 to 31"
+},
+{
+"kind": "table",
+"name": "Channel",
+"text": "Channel Four sales channels: Catalog, Online, Reseller, Store. Related to Sales through channelKey (note lower-case c)."
+},
+{
+"kind": "column",
+"name": "Channel[Channel]",
+"text": "Channel Channel Integer; 4 distinct; range 1 to 4"
+},
+{
+"kind": "column",
+"name": "Channel[ChannelName]",
+"text": "Channel ChannelName Text; 4 distinct; values: Catalog, Online, Reseller, Store"
+},
+{
+"kind": "table",
+"name": "Geography",
+"text": "Geography 674 rows that mix levels (GeographyType = City, State/Province, Country/Region, Continent). RegionCountryName is blank on continent rows. Use it through Stores."
+},
+{
+"kind": "column",
+"name": "Geography[GeographyKey]",
+"text": "Geography GeographyKey Double; 674 distinct; range 1 to 952"
+},
+{
+"kind": "column",
+"name": "Geography[GeographyType]",
+"text": "Geography GeographyType Text; 4 distinct; values: City, Continent, Country/Region, State/Province"
+},
+{
+"kind": "column",
+"name": "Geography[ContinentName]",
+"text": "Geography ContinentName Text; 3 distinct; values: Asia, Europe, North America"
+},
+{
+"kind": "column",
+"name": "Geography[RegionCountryName]",
+"text": "Geography RegionCountryName Text; 35 distinct; e.g. 'Canada', 'Bhutan', 'Armenia', ''"
+},
+{
+"kind": "table",
+"name": "Product",
+"text": "Product 1,690 products (one row per colour/variant), each with Manufacturer, BrandName, ClassName (Economy/Regular/Deluxe), UnitCost, UnitPrice. Category comes through ProductSubcategory then ProductCategory (a snowflake)."
+},
+{
+"kind": "column",
+"name": "Product[ProductName]",
+"text": "Product ProductName Text; 1,690 distinct; e.g. 'A. Datum Advanced Digital Camera M300 Orange', 'A. Datum Advanced Digital Camera M300 Grey', 'A. Datum Advanced Digital Camera M300 Azure', 'A. Datum Advanced Digital Camera M300 Green'"
+},
+{
+"kind": "column",
+"name": "Product[ProductDescription]",
+"text": "Product ProductDescription Text; 516 distinct; e.g. '1.7x Magnification, autofocus feature, high grade construction', '1.60GHz dual processor, 2GB DDR2 memories, 30GB 5400RPM hard drive', '1.6GHz CPU, 1GB DDR2 SDRAM, 60GB hard drive (2.2 pounds)', '1.60GHz dual processor, 1GB DDR2 memory, 30GB 5400RPM hard drive'"
+},
+{
+"kind": "column",
+"name": "Product[Manufacturer]",
+"text": "Product Manufacturer Text; 10 distinct; values: A. Datum Corporation, Adventure Works, Contoso, Ltd, Fabrikam, Inc., Litware, Inc., Northwind Traders, Proseware, Inc., Southridge Video, The Phone Company, Wide World Importers"
+},
+{
+"kind": "column",
+"name": "Product[BrandName]",
+"text": "Product BrandName Text; 10 distinct; values: A. Datum, Adventure Works, Contoso, Fabrikam, Litware, Northwind Traders, Proseware, Southridge Video, The Phone Company, Wide World Importers"
+},
+{
+"kind": "column",
+"name": "Product[ClassName]",
+"text": "Product ClassName Text; 3 distinct; values: Deluxe, Economy, Regular"
+},
+{
+"kind": "column",
+"name": "Product[UnitCost]",
+"text": "Product UnitCost Decimal; 397 distinct; range $0.48 to $960.82"
+},
+{
+"kind": "column",
+"name": "Product[UnitPrice]",
+"text": "Product UnitPrice Decimal; 350 distinct; range $0.95 to $2,899.99"
+},
+{
+"kind": "column",
+"name": "Product[ProductKey]",
+"text": "Product ProductKey Integer; 1,690 distinct; range 1 to 2517"
+},
+{
+"kind": "column",
+"name": "Product[ProductSubcategoryKey]",
+"text": "Product ProductSubcategoryKey Integer; 22 distinct; range 1 to 35"
+},
+{
+"kind": "table",
+"name": "ProductCategory",
+"text": "ProductCategory 8 categories, 6 of which have sales: Computers, Cameras and camcorders, TV and Video, Cell phones, Music Movies and Audio Books, Audio. (Games and Toys and Home Appliances have no sales.)"
+},
+{
+"kind": "column",
+"name": "ProductCategory[ProductCategoryKey]",
+"text": "ProductCategory ProductCategoryKey Integer; 8 distinct; range 1 to 8"
+},
+{
+"kind": "column",
+"name": "ProductCategory[ProductCategory]",
+"text": "ProductCategory ProductCategory Text; 8 distinct; values: Audio, Cameras and camcorders, Cell phones, Computers, Games and Toys, Home Appliances, Music, Movies and Audio Books, TV and Video"
+},
+{
+"kind": "table",
+"name": "ProductSubcategory",
+"text": "ProductSubcategory 44 subcategories; each points to a ProductCategory."
+},
+{
+"kind": "column",
+"name": "ProductSubcategory[ProductSubcategoryKey]",
+"text": "ProductSubcategory ProductSubcategoryKey Integer; 44 distinct; range 1 to 48"
+},
+{
+"kind": "column",
+"name": "ProductSubcategory[ProductSubcategory]",
+"text": "ProductSubcategory ProductSubcategory Text; 44 distinct; e.g. 'Boxed Games', 'Bluetooth Headphones', 'Air Conditioners', 'Audio Accessories'"
+},
+{
+"kind": "column",
+"name": "ProductSubcategory[ProductCategoryKey]",
+"text": "ProductSubcategory ProductCategoryKey Integer; 8 distinct; range 1 to 8"
+},
+{
+"kind": "table",
+"name": "Promotion",
+"text": "Promotion 28 promotions (PromotionKey 1 'No Discount' is the default). Name, DiscountPercent (0 to 0.2) and start/end dates. Sales carry the promotion key."
+},
+{
+"kind": "column",
+"name": "Promotion[PromotionKey]",
+"text": "Promotion PromotionKey Integer; 28 distinct; range 1 to 28"
+},
+{
+"kind": "column",
+"name": "Promotion[PromotionLabel]",
+"text": "Promotion PromotionLabel Text; 28 distinct; values: 001, 002, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 013, 014, 015, 016, 017, 018, 019, 020, 021, 022, 023, 024, 025, 026, 027, 028"
+},
+{
+"kind": "column",
+"name": "Promotion[PromotionName]",
+"text": "Promotion PromotionName Text; 10 distinct; values: Asian Holiday Promotion, Asian Spring Promotion, Asian Summer Promotion, European Back-to-Scholl Promotion, European Holiday Promotion, European Spring Promotion, No Discount, North America Back-to-School Promotion, North America Holiday Promotion, North America Spring Promotion"
+},
+{
+"kind": "column",
+"name": "Promotion[DiscountPercent]",
+"text": "Promotion DiscountPercent Double; 6 distinct; range 0 to 0.2"
+},
+{
+"kind": "column",
+"name": "Promotion[StartDate]",
+"text": "Promotion StartDate DateTime; 22 distinct; range 1/1/2007 12:00:00 AM to 11/1/2013 12:00:00 AM"
+},
+{
+"kind": "column",
+"name": "Promotion[EndDate]",
+"text": "Promotion EndDate DateTime; 19 distinct; range 3/31/2011 12:00:00 AM to 12/31/2014 12:00:00 AM"
+},
+{
+"kind": "table",
+"name": "Sales",
+"text": "Sales Fact table, 2,282,482 rows, 2011-01-01 to 2013-12-31. One row per date/channel/store/product/promotion (an aggregated sales line): there is NO customer key and NO order number, so customers, orders, repeat purchase and retention cannot be analysed. SalesAmount = SalesQuantity x UnitPrice - DiscountAmount (exact). Returns are separate columns (ReturnQuantity, ReturnAmount); SalesAmount is not net of returns."
+},
+{
+"kind": "column",
+"name": "Sales[DateKey]",
+"text": "Sales DateKey DateTime; 1,096 distinct; range 1/1/2011 12:00:00 AM to 12/31/2013 12:00:00 AM"
+},
+{
+"kind": "column",
+"name": "Sales[channelKey]",
+"text": "Sales channelKey Integer; 4 distinct; range 1 to 4"
+},
+{
+"kind": "column",
+"name": "Sales[StoreKey]",
+"text": "Sales StoreKey Integer; 306 distinct; range 1 to 310"
+},
+{
+"kind": "column",
+"name": "Sales[ProductKey]",
+"text": "Sales ProductKey Integer; 1,689 distinct; range 1 to 2517"
+},
+{
+"kind": "column",
+"name": "Sales[PromotionKey]",
+"text": "Sales PromotionKey Integer; 28 distinct; range 1 to 28"
+},
+{
+"kind": "column",
+"name": "Sales[UnitCost]",
+"text": "Sales UnitCost Decimal; 397 distinct; range $0.48 to $960.82"
+},
+{
+"kind": "column",
+"name": "Sales[UnitPrice]",
+"text": "Sales UnitPrice Decimal; 350 distinct; range $0.95 to $2,899.99"
+},
+{
+"kind": "column",
+"name": "Sales[SalesQuantity]",
+"text": "Sales SalesQuantity Integer; 98 distinct; range 4 to 2880"
+},
+{
+"kind": "column",
+"name": "Sales[ReturnQuantity]",
+"text": "Sales ReturnQuantity Integer; 6 distinct; range 0 to 5"
+},
+{
+"kind": "column",
+"name": "Sales[ReturnAmount]",
+"text": "Sales ReturnAmount Decimal; 782 distinct; range $0 to $9,996"
+},
+{
+"kind": "column",
+"name": "Sales[DiscountQuantity]",
+"text": "Sales DiscountQuantity Integer; 23 distinct; range 0 to 24"
+},
+{
+"kind": "column",
+"name": "Sales[DiscountAmount]",
+"text": "Sales DiscountAmount Decimal; 8,572 distinct; range $0 to $6,497.4"
+},
+{
+"kind": "column",
+"name": "Sales[TotalCost]",
+"text": "Sales TotalCost Decimal; 14,114 distinct; range $1.92 to $84,115.2"
+},
+{
+"kind": "column",
+"name": "Sales[SalesAmount]",
+"text": "Sales SalesAmount Decimal; 51,717 distinct; range $3.04 to $235,467"
+},
+{
+"kind": "table",
+"name": "Stores",
+"text": "Stores 306 selling points: 299 physical stores plus pseudo-stores for the Online (3), Reseller (3) and Catalog (1) channels. StoreType repeats the channel names. Status On/Off (closed stores are Off, with CloseReason). Related to Geography."
+},
+{
+"kind": "column",
+"name": "Stores[StoreKey]",
+"text": "Stores StoreKey Double; 306 distinct; range 1 to 310"
+},
+{
+"kind": "column",
+"name": "Stores[GeographyKey]",
+"text": "Stores GeographyKey Double; 263 distinct; range 424 to 952"
+},
+{
+"kind": "column",
+"name": "Stores[StoreType]",
+"text": "Stores StoreType Text; 4 distinct; values: Catalog, Online, Reseller, Store"
+},
+{
+"kind": "column",
+"name": "Stores[StoreName]",
+"text": "Stores StoreName Text; 306 distinct; e.g. 'Contoso Annapolis Store', 'Contoso Anchorage Store', 'Contoso Amsterdam Store', 'Contoso Alexandria Store'"
+},
+{
+"kind": "column",
+"name": "Stores[Status]",
+"text": "Stores Status Text; 2 distinct; values: Off, On"
+},
+{
+"kind": "column",
+"name": "Stores[CloseReason]",
+"text": "Stores CloseReason Text; 3 distinct; values: Relocation, Store"
+},
+{
+"kind": "column",
+"name": "Stores[EmployeeCount]",
+"text": "Stores EmployeeCount Double; 47 distinct; range 7 to 325"
+},
+{
+"kind": "column",
+"name": "Stores[SellingAreaSize]",
+"text": "Stores SellingAreaSize Double; 15 distinct; range 450 to 93800"
+}
+]

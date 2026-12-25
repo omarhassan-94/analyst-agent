@@ -1,0 +1,20 @@
+DEFINE
+    MEASURE Sales[Total Sales] = SUM(Sales[Sales Amount])
+EVALUATE
+GENERATE(
+    VALUES('Product'[Category]),
+    TOPN(
+        1,
+        FILTER(
+            CALCULATETABLE(
+                ADDCOLUMNS(VALUES(Reseller[Business Type]), "Total Sales", [Total Sales]),
+                'Date'[Date] >= DATE(2019,1,1),
+                'Date'[Date] <= DATE(2019,12,31),
+                Reseller[Business Type] <> "[Not Applicable]"
+            ),
+            NOT ISBLANK([Total Sales])
+        ),
+        [Total Sales], DESC
+    )
+)
+ORDER BY 'Product'[Category]

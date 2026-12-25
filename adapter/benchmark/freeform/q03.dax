@@ -1,0 +1,19 @@
+DEFINE
+    MEASURE Sales[Daily Run Rate] = DIVIDE(SUM(Sales[Sales Amount]), 30)
+EVALUATE
+TOPN(
+    10,
+    FILTER(
+        CALCULATETABLE(
+            ADDCOLUMNS(
+                SUMMARIZE(Product, Product[SKU], Product[Product]),
+                "Daily Run Rate", [Daily Run Rate]
+            ),
+            'Date'[Date] >= DATE(2020,5,17),
+            'Date'[Date] <= DATE(2020,6,15)
+        ),
+        NOT ISBLANK([Daily Run Rate])
+    ),
+    [Daily Run Rate], DESC
+)
+ORDER BY [Daily Run Rate] DESC

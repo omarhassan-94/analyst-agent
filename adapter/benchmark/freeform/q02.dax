@@ -1,0 +1,12 @@
+EVALUATE
+GENERATE(
+    CROSSJOIN(
+        VALUES(Customer[Country-Region]),
+        FILTER(VALUES('Date'[MonthKey]), 'Date'[MonthKey] >= 202001 && 'Date'[MonthKey] <= 202005)
+    ),
+    VAR m = 'Date'[MonthKey]
+    VAR ThisMonth = CALCULATETABLE(VALUES(Sales[CustomerKey]), Customer[CustomerKey] <> -1)
+    VAR LaterMonth = CALCULATETABLE(VALUES(Sales[CustomerKey]), REMOVEFILTERS('Date'), 'Date'[MonthKey] = m + 1, Customer[CustomerKey] <> -1)
+    RETURN ROW("Active Customers", COUNTROWS(ThisMonth), "Retained Customers", COUNTROWS(INTERSECT(ThisMonth, LaterMonth)))
+)
+ORDER BY Customer[Country-Region], 'Date'[MonthKey]

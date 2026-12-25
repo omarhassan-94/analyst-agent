@@ -1,0 +1,11 @@
+{
+ "Sales": "Fact table, 2,282,482 rows, 2011-01-01 to 2013-12-31. One row per date/channel/store/product/promotion (an aggregated sales line): there is NO customer key and NO order number, so customers, orders, repeat purchase and retention cannot be analysed. SalesAmount = SalesQuantity x UnitPrice - DiscountAmount (exact). Returns are separate columns (ReturnQuantity, ReturnAmount); SalesAmount is not net of returns.",
+ "Calendar": "Daily calendar 2005-01-01 to 2018-12-31 (5,113 days) with calendar Year, QuarterOfYear, MonthOfYear, MonthName. Sales exist only for 2011-2013. Calendar year, not fiscal year.",
+ "Channel": "Four sales channels: Catalog, Online, Reseller, Store. Related to Sales through channelKey (note lower-case c).",
+ "Stores": "306 selling points: 299 physical stores plus pseudo-stores for the Online (3), Reseller (3) and Catalog (1) channels. StoreType repeats the channel names. Status On/Off (closed stores are Off, with CloseReason). Related to Geography.",
+ "Geography": "674 rows that mix levels (GeographyType = City, State/Province, Country/Region, Continent). RegionCountryName is blank on continent rows. Use it through Stores.",
+ "Product": "1,690 products (one row per colour/variant), each with Manufacturer, BrandName, ClassName (Economy/Regular/Deluxe), UnitCost, UnitPrice. Category comes through ProductSubcategory then ProductCategory (a snowflake).",
+ "ProductSubcategory": "44 subcategories; each points to a ProductCategory.",
+ "ProductCategory": "8 categories, 6 of which have sales: Computers, Cameras and camcorders, TV and Video, Cell phones, Music Movies and Audio Books, Audio. (Games and Toys and Home Appliances have no sales.)",
+ "Promotion": "28 promotions (PromotionKey 1 'No Discount' is the default). Name, DiscountPercent (0 to 0.2) and start/end dates. Sales carry the promotion key."
+}

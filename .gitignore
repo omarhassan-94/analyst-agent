@@ -1,0 +1,30 @@
+# secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# local data: generated datasets, verification logs, chat sessions and agent memory (see docs/reproducing.md)
+data/
+logs/
+build/
+
+# large or generated artifacts
+*.gguf
+*.safetensors
+adapter/benchmark/prompts/
+adapter/benchmark/predictions/
+adapter/benchmark/results/**/*.jsonl
+evaluation/results/
+src/analyst_agent/app/static/
+
+# Trained adapter weights (published on Hugging Face, not in git)
+adapter/gemma-4-e4b-it-v2/
+*.egg-info/

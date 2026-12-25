@@ -1,0 +1,36 @@
+| Model file | Condition | Set | n | Runs | Correct | Simple | Summary | Time |
+|---|---|---|---|---|---|---|---|---|
+| gemma-4-e4b-it-ft | A | original | 100 | 91% | 87% | 97% | 70% | 94% |
+| gemma-4-e4b-it-ft | A | renamed | 100 | 83% | 79% | 97% | 70% | 70% |
+| gemma-4-e4b-it-ft | B | original | 100 | 94% | 93% | 97% | 88% | 94% |
+| gemma-4-e4b-it-ft | B | renamed | 100 | 83% | 80% | 91% | 82% | 67% |
+| gemma-4-e4b-it-v2-bench | A | original | 100 | 98% | 93% | 100% | 85% | 94% |
+| gemma-4-e4b-it-v2-bench | A | renamed | 100 | 88% | 83% | 97% | 82% | 70% |
+| gemma-4-e4b-it-v2-bench | B | original | 100 | 97% | 95% | 100% | 91% | 94% |
+| gemma-4-e4b-it-v2-bench | B | renamed | 100 | 87% | 82% | 91% | 85% | 70% |
+| gemma-4-e4b-it | A | original | 100 | 24% | 7% | 21% | 0% | 0% |
+| gemma-4-e4b-it | A | renamed | 100 | 21% | 6% | 12% | 3% | 3% |
+| gemma-4-e4b-it | B | original | 100 | 78% | 62% | 62% | 64% | 61% |
+| gemma-4-e4b-it | B | renamed | 100 | 68% | 58% | 53% | 70% | 52% |
+| granite-4.1-8b | A | original | 100 | 26% | 2% | 6% | 0% | 0% |
+| granite-4.1-8b | A | renamed | 100 | 7% | 1% | 3% | 0% | 0% |
+| granite-4.1-8b | B | original | 100 | 74% | 57% | 56% | 61% | 55% |
+| granite-4.1-8b | B | renamed | 100 | 80% | 58% | 50% | 64% | 61% |
+| ministral-3-3b-instruct-2512 | A | original | 100 | 0% | 0% | 0% | 0% | 0% |
+| ministral-3-3b-instruct-2512 | A | renamed | 100 | 0% | 0% | 0% | 0% | 0% |
+| ministral-3-3b-instruct-2512 | B | original | 100 | 39% | 25% | 26% | 12% | 36% |
+| ministral-3-3b-instruct-2512 | B | renamed | 100 | 25% | 12% | 18% | 3% | 15% |
+| qwen2.5-coder-7b-instruct | A | original | 100 | 17% | 5% | 15% | 0% | 0% |
+| qwen2.5-coder-7b-instruct | A | renamed | 100 | 11% | 2% | 6% | 0% | 0% |
+| qwen2.5-coder-7b-instruct | B | original | 100 | 72% | 48% | 44% | 61% | 39% |
+| qwen2.5-coder-7b-instruct | B | renamed | 100 | 67% | 54% | 53% | 67% | 42% |
+| qwen3.5-4b | A | original | 100 | 1% | 0% | 0% | 0% | 0% |
+| qwen3.5-4b | A | renamed | 100 | 1% | 1% | 3% | 0% | 0% |
+| qwen3.5-4b | B | original | 100 | 63% | 45% | 41% | 52% | 42% |
+| qwen3.5-4b | B | renamed | 100 | 54% | 37% | 35% | 33% | 42% |
+| qwen3.5-9b | A | original | 100 | 6% | 5% | 15% | 0% | 0% |
+| qwen3.5-9b | A | renamed | 100 | 5% | 0% | 0% | 0% | 0% |
+| qwen3.5-9b | B | original | 100 | 77% | 56% | 44% | 64% | 61% |
+| qwen3.5-9b | B | renamed | 100 | 64% | 41% | 38% | 61% | 24% |
+| skill-qwen-qwen4-35b-a3b-bench | A | original | 100 | 83% | 68% | 59% | 73% | 73% |
+| skill-qwen-qwen4-35b-a3b-bench | A | renamed | 100 | 77% | 72% | 65% | 73% | 79% |
